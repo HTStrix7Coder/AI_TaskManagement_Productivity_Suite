@@ -1,0 +1,15 @@
+# Python Bytecode
+__pycache__/
+*.py[cod]
+
+# DB
+*.db
+
+# FastAPI Virtual Environment
+venv/
+
+# Secrets
+.env
+
+# VSCode
+.vscode/

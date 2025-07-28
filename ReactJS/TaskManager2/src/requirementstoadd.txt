@@ -1,0 +1,159 @@
+Perfect — if you already have a big `.jsx` file (like `Home.jsx` or `Dashboard.jsx`), here’s exactly **what you need to add** to integrate FastAPI WebSocket notifications step by step, without breaking your existing code.
+
+---
+
+## ✅ 1. Add required imports at the top
+
+```jsx
+import { useEffect, useRef, useState } from "react";
+
+// Optional: For popup notifications
+import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+```
+
+---
+
+## ✅ 2. Add a state to store notifications
+
+Add this inside your component function:
+
+```jsx
+const [notifications, setNotifications] = useState([]);
+const ws = useRef(null);
+```
+
+---
+
+## ✅ 3. Setup WebSocket in a `useEffect`
+
+Also inside the component function (after the `useState`):
+
+```jsx
+useEffect(() => {
+  const username = localStorage.getItem("username"); // or get from props/context
+
+  if (!username) return;
+
+  const socketUrl = `ws://localhost:8000/ws/notifications?token=${username}`;
+  ws.current = new WebSocket(socketUrl);
+
+  ws.current.onopen = () => {
+    console.log("✅ WebSocket connected");
+  };
+
+  ws.current.onmessage = (event) => {
+    const message = event.data;
+    console.log("📩 Notification received:", message);
+
+    // Optional: show popup
+    toast(message);
+
+    // Add to in-app list
+    setNotifications((prev) => [...prev, message]);
+  };
+
+  ws.current.onclose = () => {
+    console.log("❌ WebSocket disconnected");
+  };
+
+  ws.current.onerror = (error) => {
+    console.error("WebSocket error:", error);
+  };
+
+  return () => {
+    if (ws.current) ws.current.close();
+  };
+}, []);
+```
+
+---
+
+## ✅ 4. Add notification display in JSX
+
+Wherever you want to show notifications in your return JSX (e.g., inside a sidebar or section):
+
+```jsx
+<div>
+  <h3>🔔 Notifications</h3>
+  <ul>
+    {notifications.map((msg, idx) => (
+      <li key={idx}>{msg}</li>
+    ))}
+  </ul>
+</div>
+```
+
+---
+
+## ✅ 5. Add `ToastContainer` in your root component (if using popup)
+
+In your `App.jsx` or main layout:
+
+```jsx
+import { ToastContainer } from "react-toastify";
+
+function App() {
+  return (
+    <>
+      <ToastContainer position="top-right" autoClose={4000} />
+      {/* your routes/components */}
+    </>
+  );
+}
+```
+
+---
+
+## ✅ Example Final Summary
+
+### At the top:
+
+```jsx
+import { useEffect, useRef, useState } from "react";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+```
+
+### Inside the function:
+
+```jsx
+const [notifications, setNotifications] = useState([]);
+const ws = useRef(null);
+
+useEffect(() => {
+  const username = localStorage.getItem("username");
+  if (!username) return;
+
+  ws.current = new WebSocket(`ws://localhost:8000/ws/notifications?token=${username}`);
+
+  ws.current.onopen = () => console.log("WebSocket connected");
+  ws.current.onmessage = (event) => {
+    const message = event.data;
+    toast(message); // optional
+    setNotifications((prev) => [...prev, message]);
+  };
+  ws.current.onerror = (err) => console.error(err);
+  ws.current.onclose = () => console.log("WebSocket closed");
+
+  return () => ws.current && ws.current.close();
+}, []);
+```
+
+### Inside your return JSX:
+
+```jsx
+<ToastContainer />
+<div>
+  <h3>Notifications</h3>
+  <ul>
+    {notifications.map((msg, idx) => (
+      <li key={idx}>{msg}</li>
+    ))}
+  </ul>
+</div>
+```
+
+---
+
+Let me know what your component is named (`Home.jsx`, `Dashboard.jsx`, etc.), and I can show you the **exact diff or patch to insert** cleanly.

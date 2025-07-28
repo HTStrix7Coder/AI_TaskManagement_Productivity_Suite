@@ -1,0 +1,6 @@
+python manage.py runserver
+npm start
+npm run dev
+uvicorn main:app --reload
+docker run -p 6379:6379 redis
+daphne TaskManager.asgi:application

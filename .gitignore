@@ -1,0 +1,13 @@
+# Global Python
+__pycache__/
+*.py[cod]
+*.log
+*.db
+
+# Environment & Secrets
+.env
+
+# IDE and OS junk
+.vscode/
+.DS_Store
+Thumbs.db
