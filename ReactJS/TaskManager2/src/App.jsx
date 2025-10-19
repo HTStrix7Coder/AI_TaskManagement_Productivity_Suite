@@ -9,6 +9,8 @@ import CompletedTasks from './CompletedTasks';
 import TaskForm from './TaskForm';
 import Timesheet from './Timesheet';
 import Profile from './profile';
+import FileUpload from './Fileupload';
+import DocumentEditor from './DocumentEditor';
 
 const titleMap = {
   "/login": "Login",
@@ -39,8 +41,10 @@ const App = () => {
       <Route path="/tasks/:id/edit" element={<TaskForm />} />
       <Route path="/timesheet" element={<Timesheet />} />
       <Route path="/profile" element={<Profile />} />
+      <Route path="/fileupload" element={<FileUpload/>} />
+      <Route path="/documentEditor" element={<DocumentEditor/>} />
     </Routes>
-  );
+  )
 };
 
 export default App;

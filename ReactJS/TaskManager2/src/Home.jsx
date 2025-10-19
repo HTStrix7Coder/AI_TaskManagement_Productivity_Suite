@@ -7,6 +7,8 @@ import { FaRegStar, FaRegClock, FaRegFileAlt, FaRobot, FaRegLightbulb, FaRegComm
 import { startSpeechRecognition, stopSpeechRecognition } from './speechmodel.jsx';
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import DocumentEditor from './DocumentEditor.jsx';
+import Fileupload from './Fileupload.jsx';
 
 // Main Home component for the dashboard and chatbot UI
 const Home = () => {
@@ -19,6 +21,9 @@ const Home = () => {
   const [activeTask, setActiveTask] = useState(null); // Currently active task
   const [allTasks, setAllTasks] = useState([]); // All tasks list
   const [notification, setNotification] = useState(null); //Notification Pop up
+  const [showDocumentEditor, setShowDocumentEditor] = useState(false); // i fixed these 😎
+  const [showFileUpload, setShowFileUpload] = useState(false); // i fixed these 😎
+
 
   // --- Notification System State ---
   const [user, setUser] = useState(null); // ✅ Fix: useState for user
@@ -159,7 +164,8 @@ const Home = () => {
           status: addStatus,
         },
         {
-          headers: {
+          headers:
+           {
             Authorization: `Bearer ${token}`,
             'Content-Type': 'application/json',
           },
@@ -672,6 +678,21 @@ const Home = () => {
             <FaRegClock className="text-blue-700" />
             View Timesheet
           </button>
+          {/* Add buttons for Document Editor and File Upload */}
+          <button
+            className="flex items-center gap-2 bg-white text-blue-900 font-semibold px-5 py-2 rounded-lg shadow hover:bg-blue-100 transition-all duration-150 border border-blue-200"
+            onClick={() => setShowDocumentEditor(true)}
+          >
+            <FaRegFileAlt className="text-blue-700" />
+            Document Editor
+          </button>
+          <button
+            className="flex items-center gap-2 bg-white text-blue-900 font-semibold px-5 py-2 rounded-lg shadow hover:bg-blue-100 transition-all duration-150 border border-blue-200"
+            onClick={() => setShowFileUpload(true)}
+          >
+            <FaRegCommentDots className="text-blue-700" />
+            File Upload
+          </button>
         </div>
         <div className="flex items-center gap-4 relative">
           <button
@@ -1116,6 +1137,40 @@ const Home = () => {
                 {addLoading ? 'Adding...' : 'Add Task'}
               </button>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL: Document Editor */}
+      {showDocumentEditor && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/10 backdrop-blur-sm">
+          <div className="bg-white shadow-2xl rounded-xl p-8 w-full max-w-2xl relative animate-modalPop">
+            <button
+              className="absolute top-3 right-4 text-2xl text-gray-400 hover:text-blue-600 font-bold"
+              onClick={() => setShowDocumentEditor(false)}
+              aria-label="Close"
+              type="button"
+            >
+              ×
+            </button>
+            <DocumentEditor onClose={() => setShowDocumentEditor(false)} />
+          </div>
+        </div>
+      )}
+
+      {/* MODAL: File Upload */}
+      {showFileUpload && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/10 backdrop-blur-sm">
+          <div className="bg-white shadow-2xl rounded-xl p-8 w-full max-w-lg relative animate-modalPop">
+            <button
+              className="absolute top-3 right-4 text-2xl text-gray-400 hover:text-blue-600 font-bold"
+              onClick={() => setShowFileUpload(false)}
+              aria-label="Close"
+              type="button"
+            >
+              ×
+            </button>
+            <Fileupload onClose={() => setShowFileUpload(false)} />
           </div>
         </div>
       )}
