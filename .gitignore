@@ -1,13 +1,76 @@
-# Global Python
+# Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
-*.log
-*.db
+*$py.class
 
-# Environment & Secrets
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+venv/
+venv*/
+ENV/
+env/
+.venv/
+FastAPI-TM/venv/
+
+# Environment Variables & Secrets
 .env
+.env.local
+.env.*.local
+*.env
+!.env.example
 
-# IDE and OS junk
+# Node / Frontend
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+ReactJS/TaskManager2/dist/
+ReactJS/TaskManager2/dist-ssr/
+
+# Database & SQLite
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE and Editors
 .vscode/
+.idea/
+*.swp
+*.swo
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# OS metadata
 .DS_Store
 Thumbs.db
+Desktop.ini
+
+# Logs
+logs/
+*.log

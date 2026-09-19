@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 from pydantic import BaseModel
 import models
 from database import get_db
+import os
 import requests
 
 router = APIRouter()
@@ -38,8 +39,9 @@ Note [important]: Don't Give Heading Just Content
         "max_tokens": 300
     }
 
+    ai_url = os.getenv("LM_STUDIO_URL", "http://localhost:1234/v1/chat/completions")
     try:
-        response = requests.post("http://localhost:1234/v1/chat/completions", json=lm_payload)
+        response = requests.post(ai_url, json=lm_payload)
         response.raise_for_status()
         result = response.json()
         summary = result["choices"][0]["message"]["content"]
